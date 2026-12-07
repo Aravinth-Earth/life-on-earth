@@ -1,0 +1,311 @@
+body { 
+    margin: 0; 
+    overflow: hidden; 
+    background: #000;
+    color: #fff;
+    background-image: radial-gradient(circle at center, #000510 0%, #000000 100%);
+}
+
+svg { 
+    width: 100vw; 
+    height: 100vh;
+}
+
+body.has-site-frame svg {
+    height: calc(100vh - 6.2rem);
+}
+
+body.has-site-frame .loading {
+    top: calc(50% + 1.55rem);
+}
+
+.loading {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--text-primary, #fff);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    opacity: 1;
+    transition: opacity 0.5s;
+}
+
+.loading.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.quote-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--text-secondary, rgba(255, 255, 255, 0.85));
+    font-family: Arial, sans-serif;
+    text-align: center;
+    pointer-events: none;
+    transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
+    max-width: 85%;
+    max-height: 80vh;
+    overflow-y: auto;
+    z-index: 100;
+    padding: 32px 40px;
+    background: color-mix(in srgb, var(--text-primary, #fff) 6%, transparent);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid color-mix(in srgb, var(--text-primary, #fff) 12%, transparent);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+}
+
+.quote-tamil {
+    margin: 0 0 16px 0;
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+    font-family: var(--font-tamil);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--text-primary, rgba(255, 255, 255, 0.9));
+}
+
+.quote-divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text-primary, #fff) 40%, transparent), transparent);
+    margin: 0 auto 16px auto;
+}
+
+.quote-english {
+    margin: 0 0 12px 0;
+    line-height: 1.6;
+    letter-spacing: 0.3px;
+    font-family: 'Georgia', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--text-secondary, rgba(255, 255, 255, 0.8));
+    font-style: italic;
+}
+
+.quote-source {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: var(--text-muted, rgba(255, 255, 255, 0.45));
+    font-style: italic;
+    letter-spacing: 0.5px;
+    display: none;
+}
+
+.fade-out {
+    opacity: 0 !important;
+    transform: translate(-50%, -50%) scale(0.98);
+    filter: blur(3px);
+}
+
+.fade-in {
+    opacity: 1 !important;
+    transform: translate(-50%, -50%) scale(1);
+    filter: blur(0);
+}
+
+footer {
+    display: block !important;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.audio-info {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    font-size: 14px;
+    color: var(--text-muted, rgba(255, 255, 255, 0.3));
+    z-index: 1000;
+}
+
+.audio-icon {
+    cursor: help;
+    transition: color 0.3s ease;
+}
+
+.audio-icon:hover {
+    color: var(--text-primary, rgba(255, 255, 255, 0.8));
+}
+
+.audio-tooltip {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(5px);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+    margin-bottom: 5px;
+}
+
+.audio-info:hover .audio-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.audio-tooltip a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+}
+
+.audio-tooltip a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.fullscreen-toggle {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.3);
+    z-index: 1000;
+    cursor: pointer;
+}
+
+.fullscreen-icon {
+    transition: color 0.3s ease;
+}
+
+.fullscreen-toggle:hover .fullscreen-icon {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.fullscreen-tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(5px);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+    margin-bottom: 5px;
+}
+
+.fullscreen-toggle:hover .fullscreen-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.fullscreen-btn {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    font-size: 24px;
+    color: var(--text-muted, rgba(255, 255, 255, 0.3));
+    cursor: pointer;
+    transition: color 0.3s ease;
+    z-index: 1000;
+    padding: 10px;
+    user-select: none;
+}
+
+.fullscreen-btn:hover {
+    color: var(--text-primary, rgba(255, 255, 255, 0.8));
+}
+
+@media (max-width: 768px) {
+    .quote-container {
+        padding: 24px 28px;
+        max-width: 90%;
+    }
+
+    .quote-tamil {
+        font-size: 18px;
+    }
+
+    .quote-english {
+        font-size: 17px;
+    }
+
+    .quote-divider {
+        width: 40px;
+        margin-bottom: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .quote-container {
+        padding: 20px 20px;
+        max-width: 95%;
+    }
+
+    .quote-tamil {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .quote-english {
+        font-size: 15px;
+    }
+
+    .quote-source {
+        font-size: 11px;
+    }
+
+    .quote-divider {
+        width: 30px;
+        margin-bottom: 10px;
+    }
+}
+
+/* The shared frame footer doubles as this page's app footer: the audio
+   credit and the fullscreen control sit in the same bar as the site links. */
+body footer.site-frame-foot {
+    padding-top: 0;
+    background: color-mix(in srgb, var(--bg-primary, #0b0a08) 88%, transparent);
+    border-top: 1px solid var(--border-strong, #403a2d);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+footer.site-frame-foot .sf-foot-inner {
+    min-height: 3.1rem;
+    padding: 0.35rem clamp(0.9rem, 3vw, 1.5rem);
+    gap: 0.85rem;
+}
+
+footer.site-frame-foot .audio-info,
+footer.site-frame-foot .fullscreen-btn {
+    position: static;
+    padding: 0;
+}
+
+footer.site-frame-foot .audio-tooltip {
+    bottom: calc(100% + 5px);
+    right: 0;
+}
+
+@media (max-width: 560px) {
+    footer.site-frame-foot .sf-foot-brand {
+        display: none;
+    }
+
+    footer.site-frame-foot .sf-foot-inner,
+    footer.site-frame-foot .sf-foot-inner nav {
+        gap: 0.6rem;
+    }
+}

@@ -221,6 +221,11 @@ footer {
     z-index: 1000;
     padding: 10px;
     user-select: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
 }
 
 .fullscreen-btn:hover {

@@ -21,6 +21,10 @@
   p { color: var(--text-secondary); line-height: 1.75; }
   p strong { color: var(--text-primary); }
   code { font-family: var(--font-mono); font-size: .9em; }
+
+  /* Privacy pages put links in plain prose; without a rule they fall back to
+     the browser blue, which is 2.1:1 on the ink palette (WCAG 1.4.3). */
+  main a { color: var(--accent, #c9a24a); text-decoration: underline; text-underline-offset: 0.15em; }
 </style>
 <script>
   (function () {

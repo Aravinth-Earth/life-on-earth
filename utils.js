@@ -37,19 +37,46 @@ class ColorGenerator {
     }
 }
 
+// MediaError.code -> one bounded reason. Code 0/no error means the rejection
+// was a policy block, not a problem with the file itself.
+const MEDIA_ERROR_REASONS = {
+    1: 'aborted',
+    2: 'network',
+    3: 'decode',
+    4: 'unsupported'
+};
+
 class AudioManager {
     constructor() {
         this.audio = null;
-        
+        this.playbackStarted = false;
+        this.blockedReported = false;
+
         // Handle page visibility changes — only after audio has started
         document.addEventListener('visibilitychange', () => {
-            if (!this.audio) return;
+            if (!this.audio || !this.playbackStarted) return;
             if (document.hidden) {
                 this.fadeOut();
+                track('life:sound', 'off');
             } else {
                 this.fadeIn();
+                track('life:sound', 'on');
             }
         });
+    }
+
+    reportBlocked(reason) {
+        // One blocked outcome per page load; a media error and a rejected
+        // play() often describe the same failure.
+        if (this.blockedReported) return;
+        this.blockedReported = true;
+        const allowed = ['autoplay', 'aborted', 'network', 'decode', 'unsupported', 'other'];
+        track('life:playback_blocked', allowed.indexOf(reason) !== -1 ? reason : 'other');
+    }
+
+    reportMediaError() {
+        const code = this.audio && this.audio.error ? this.audio.error.code : 0;
+        this.reportBlocked(MEDIA_ERROR_REASONS[code] || 'other');
     }
 
     async fadeIn() {
@@ -62,13 +89,29 @@ class AudioManager {
             this.audio.loop = true;
             this.audio.volume = 0;
             this.audio.src = './edge-summer-forest.opus';
+            this.audio.addEventListener('error', () => this.reportMediaError());
         }
-        
+
         this.audio.volume = 0;
-        await this.audio.play().catch(() => {
+        try {
+            // The outcome is measured after play() actually resolves, not on
+            // the click that asked for it.
+            await this.audio.play();
+        } catch (e) {
+            if (this.audio.error) {
+                this.reportMediaError();
+            } else {
+                this.reportBlocked('autoplay');
+            }
             console.log('Audio autoplay blocked. User interaction required.');
-        });
-        
+            return;
+        }
+
+        if (!this.playbackStarted) {
+            this.playbackStarted = true;
+            track('life:playback_started');
+        }
+
         const fadeInterval = setInterval(() => {
             if (this.audio.volume < 0.6) {
                 this.audio.volume = Math.min(0.6, this.audio.volume + 0.02);
